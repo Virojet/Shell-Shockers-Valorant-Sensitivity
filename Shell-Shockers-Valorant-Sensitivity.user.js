@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Shell Shockers Valorant Sensitivity
-// @version      1.0.1
+// @version      1.0.2
 // @description  Play Shell Shockers with your Valorant sensitivity: type it in, or read it straight from Valorant's settings, and the mouse turns exactly as far as it does in Valorant, aiming down sights and scoped too.
 // @namespace    https://github.com/Virojet
 // @author       Virojet
@@ -65,6 +65,27 @@
 // @match        *://*.zygote.cafe/*
 // @match        *://*.shellshockers.best/*
 // @match        *://*.eggboy.me/*
+// @match        *://*.algebra.monster/*
+// @match        *://*.combateggs.com/*
+// @match        *://*.deathegg.life/*
+// @match        *://*.eggbattle.com/*
+// @match        *://*.egggames.best/*
+// @match        *://*.eggshock.com/*
+// @match        *://*.eggshock.me/*
+// @match        *://*.eggshock.net/*
+// @match        *://*.eggshooter.best/*
+// @match        *://*.eggshooter.com/*
+// @match        *://*.eggwarfare.com/*
+// @match        *://*.eggwars.io/*
+// @match        *://*.scrambled.best/*
+// @match        *://*.shellgame.me/*
+// @match        *://*.shellplay.live/*
+// @match        *://*.shellshock.guru/*
+// @match        *://*.shellshockers.ca/*
+// @match        *://*.shellshockers.today/*
+// @match        *://*.shellshockers.website/*
+// @match        *://*.shellshockers.wiki/*
+// @match        *://*.yolk.monster/*
 // @grant        none
 // @run-at       document-start
 // ==/UserScript==
@@ -100,7 +121,7 @@
   "use strict";
   if (window.ssValorantSens) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   const STORE = "ssValorantSens";
   // Valorant turns 0.07° per mouse count at sensitivity 1, Shell Shockers Mouse Speed² × 0.000001 radians.
   const K = 0.07 * Math.PI / 180 * 1e6;   // 1221.73…: the Mouse Speed² that turns as far as Valorant's 1
