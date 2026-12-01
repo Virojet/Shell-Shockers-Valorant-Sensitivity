@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Shell Shockers Valorant Sensitivity
-// @version      1.0.2
+// @version      1.0.3
 // @description  Play Shell Shockers with your Valorant sensitivity: type it in, or read it straight from Valorant's settings, and the mouse turns exactly as far as it does in Valorant, aiming down sights and scoped too.
 // @namespace    https://github.com/Virojet
 // @author       Virojet
@@ -121,7 +121,7 @@
   "use strict";
   if (window.ssValorantSens) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.2";
+  const VERSION = "1.0.3";
   const STORE = "ssValorantSens";
   // Valorant turns 0.07° per mouse count at sensitivity 1, Shell Shockers Mouse Speed² × 0.000001 radians.
   const K = 0.07 * Math.PI / 180 * 1e6;   // 1221.73…: the Mouse Speed² that turns as far as Valorant's 1
@@ -276,14 +276,17 @@
 
   /* ---- Settings ▸ the keyboard tab ▸ Valorant Sensitivity, under Mouse Speed ---- */
   const CELL = "ss-valorant-sens";
-  const BLUE = "rgb(17, 146, 188)";   // the game's key boxes
+  // The game's own fields: --ss-fieldbg behind --ss-blue4 text. Themes recolour both (dark themes give dark fields with
+  // light or accent text), so these follow; the plain values are the game's, for when a token is missing.
+  const BLUE = "var(--ss-blue4, rgb(17, 146, 188))";
+  const FIELD = "var(--ss-fieldbg, #fff)";
   const RAW_NOTE = "Fix Mouse Glitch on: raw input, like Valorant.";
   const RAW_MORE = "Fix Mouse Glitch is on too: the game reads your mouse raw, like Valorant, so Windows' pointer speed and Enhance pointer precision don't change your sensitivity.";
   const CSS = `
 #${CELL} { min-width: 0; }
 #${CELL} .f_row { align-items: center; gap: var(--ss-space-md, .5em); }
 #${CELL} .ssvs-num { flex: none; box-sizing: border-box; height: 1.8em; margin: 0; padding: 0 .3em; border: 0;
-  border-radius: .5em; background: #fff; color: ${BLUE}; font: 700 1em Nunito, sans-serif; text-align: center;
+  border-radius: .5em; background: ${FIELD}; color: ${BLUE}; font: 700 1em Nunito, sans-serif; text-align: center;
   outline: none; }
 #${CELL} .ssvs-num:focus { box-shadow: 0 0 0 .14em ${BLUE}; }
 #${CELL} .ssvs-sens { width: 5em; }
@@ -291,7 +294,7 @@
 #${CELL} .ssvs-mults .ssvs-num { width: 3.6em; }
 #${CELL} .ssvs-speed { flex: 1 1 auto; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden;
   text-overflow: ellipsis; }
-#${CELL} .ssvs-label { font-weight: 700; }
+#${CELL} .ssvs-label { font-weight: 700; margin: 0; cursor: pointer; }
 #${CELL} .ss_button { flex: none; }
 #${CELL} .ssvs-note { margin: var(--ss-space-sm, .25em) 0 0; font-weight: 700; font-size: .8em; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; }
@@ -337,6 +340,8 @@
     cell.id = CELL;
     const sens = numberField("Your Valorant sensitivity. Mouse Speed follows it exactly, so the mouse turns as far as in Valorant, whatever your DPI.");
     sens.classList.add("ssvs-sens");
+    sens.id = "ssvs-sens";
+    sens.setAttribute("aria-label", "Valorant sensitivity");
     const speed = el("span", "ssvs-speed text_blue4");
     const from = el("button", "ss_button btn_blue bevel_blue btn_sm", "From Valorant");
     from.type = "button";
@@ -349,7 +354,12 @@
     const zoomed = "Aiming, the mouse slows down as in Valorant: by as much as the zoom narrows your view across the screen (100% monitor distance), times this.";
     const scoped = numberField(`Valorant's Scoped Sensitivity Multiplier, for the Crackshot and Free Ranger. ${zoomed}`);
     const ads = numberField(`Valorant's ADS Sensitivity Multiplier, for the other guns. ${zoomed}`);
-    const label = (text, field) => { const l = el("span", "ssvs-label text_blue4", text); l.title = field.title; return l; };
+    scoped.id = "ssvs-scoped";
+    scoped.setAttribute("aria-label", "Scoped sensitivity multiplier");
+    ads.id = "ssvs-ads";
+    ads.setAttribute("aria-label", "ADS sensitivity multiplier");
+    // Real labels: clicking one focuses its field, and screen readers name the field by it.
+    const label = (text, field) => { const l = el("label", "ssvs-label text_blue4", text); l.htmlFor = field.id; l.title = field.title; return l; };
     const mults = row(label("Scoped", scoped), scoped, label("ADS", ads), ads);
     mults.classList.add("ssvs-mults");
     cell.append(el("h3", "margin-bottom-none h-short", "Valorant Sensitivity"), row(sens, speed, from), mults, note, folder);

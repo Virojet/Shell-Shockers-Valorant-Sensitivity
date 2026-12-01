@@ -8,7 +8,7 @@
 
 [![Install Valorant Sensitivity](https://img.shields.io/badge/Install_Valorant_Sensitivity-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Valorant-Sensitivity/main/Shell-Shockers-Valorant-Sensitivity.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.2-0E7697?style=flat-square)](./Shell-Shockers-Valorant-Sensitivity.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.3-0E7697?style=flat-square)](./Shell-Shockers-Valorant-Sensitivity.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-valorant-sensitivity%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -109,7 +109,11 @@ Switch the script off in Tampermonkey and reload the game. Aiming goes back to t
 
 ## Changelog
 
-#### v1.0.2 — current
+#### v1.0.3 — current
+
+- **Theme colours and labels:** the boxes, drop zone and focus ring follow your theme's colours, and each box has a proper label for screen readers.
+
+#### v1.0.2
 
 - **All 77 Shell Shockers mirror domains** are now covered in `@match`.
 
